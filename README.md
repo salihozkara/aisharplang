@@ -90,7 +90,7 @@ On Windows the executable is `./artifacts/tools/aisharp.exe`. The tool includes 
 
 ## What the experiments show
 
-In the [10,000-method experiment](benchmarks/OLCEK.md), a scoped query returned 65 tokens while a whole-module query returned 18,072 when timeouts varied. With mostly identical timeouts the whole-module response was only 89 tokens. The two queries answer different questions.
+In the [10,000-method experiment](benchmarks/SCALE.md), a scoped query returned 65 tokens while a whole-module query returned 18,072 when timeouts varied. With mostly identical timeouts the whole-module response was only 89 tokens. The two queries answer different questions.
 
 Both AISharp and the C# + Roslyn adapter completed all 12 runs of the scale task. Nine paired runs had identical tool interactions. These small synthetic tasks show the value of selecting relevant calls. They do not establish a general language advantage. The [benchmark guide](benchmarks/README.md) explains the controls, token accounting and failed pilots.
 

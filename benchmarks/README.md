@@ -6,9 +6,9 @@ AISharp and C# get the same tools within each comparison. Both trust the effect 
 
 ## What changed
 
-The [original tasks](tasks/) and [holdout variants](holdout/) cover argument edits, module permissions and tracing a call to an external method with no contract. The [baseline](AGENT-BENCH.md) and [discovery experiments](ETKI-KESFI.md) document how the instructions, available operations and response schemas evolved together.
+The [original tasks](tasks/) and [holdout variants](holdout/) cover argument edits, module permissions and tracing a call to an external method with no contract. The [baseline](BASELINE.md) and [discovery experiments](EFFECT-DISCOVERY.md) document how the instructions, available operations and response schemas evolved together.
 
-With [group references](GRUP-OLCUMU.md), an agent can select matching calls by value and edit them together. Each row covers six tasks, two models (3B and 4B) and three seeds per model. Token totals include failed attempts.
+With [group references](GROUP-EDITS.md), an agent can select matching calls by value and edit them together. Each row covers six tasks, two models (3B and 4B) and three seeds per model. Token totals include failed attempts.
 
 | Interface | AISharp passes | AISharp model tokens | C# + Roslyn passes | C# + Roslyn model tokens |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ With [group references](GRUP-OLCUMU.md), an agent can select matching calls by v
 
 ## Where the scale results come from
 
-The [scale experiment](OLCEK.md) repeats one edit at 1,000 and 10,000 local methods. Starting at `Checkout`, change only reachable payment timeouts from 30 to 45. The relevant branch stays the same size. Each run must produce the exact expected file and finish with `done`.
+The [scale experiment](SCALE.md) repeats one edit at 1,000 and 10,000 local methods. Starting at `Checkout`, change only reachable payment timeouts from 30 to 45. The relevant branch stays the same size. Each run must produce the exact expected file and finish with `done`.
 
 * **Source tokens** measure the entire file. With varied timeouts at 10,000 methods, the [recorded counts](scale-tools.json) are 139,130 for AISharp and 169,151 for C#.
 * **Tool response tokens** measure one compact JSON reply. In that same example, a module search returns 18,072 tokens and a search from `Checkout` returns 65 in either language. The queries select different sets of calls. Both source and reply counts use `o200k_base`.
@@ -48,7 +48,7 @@ python benchmarks/group_scale.py
 python benchmarks/slice_scale.py
 ```
 
-For fresh inference, follow the [server setup](AGENT-BENCH.md). Set `serverUrl` to the server base URL and `newFile` to a fresh output path for each model.
+For fresh inference, follow the [server setup](BASELINE.md#server-setup). Set `serverUrl` to the server base URL and `newFile` to a fresh output path for each model.
 
 ```sh
 python benchmarks/agent_bench.py --suite scale --interface scoped --protocol named --url "$serverUrl" --result "$newFile"
