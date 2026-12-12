@@ -76,9 +76,13 @@ class PublicCliTests(unittest.TestCase):
             self.assertEqual(meta.findtext(".//{*}license"), "Apache-2.0")
             self.assertEqual(archive.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
             self.assertIn("CLI.md", archive.namelist())
+            # Source Link embeds JSON, so Windows paths can have escaped backslashes.
+            roots = {str(ROOT), ROOT.as_posix(), json.dumps(str(ROOT), ensure_ascii=False)[1:-1]}
             for name in archive.namelist():
                 if name.endswith((".dll", ".pdb")):
-                    self.assertNotIn(str(ROOT).encode("utf-8"), archive.read(name), name)
+                    data = archive.read(name)
+                    self.assertFalse(any(path.encode("utf-8") in data for path in roots),
+                                     f"Checkout path embedded in {name}")
                 if name.endswith("/AISharp.dll"):
                     self.assertIn(b"/_/src/AISharp/", archive.read(name))
         (self.work / "global.json").write_bytes((ROOT / "global.json").read_bytes())

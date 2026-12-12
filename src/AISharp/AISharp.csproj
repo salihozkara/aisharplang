@@ -12,7 +12,11 @@
     <Description>Inspect effect paths, preview typed edits and emit C# from AISharp modules.</Description>
     <PackageReadmeFile>CLI.md</PackageReadmeFile>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/src/AISharp</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- Normalize Source Link in a checkout and compiler paths in a source archive without Git metadata. -->
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src/AISharp</PathMap>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../samples/Refunds/Refunds.ais" LogicalName="Refunds.ais" />
