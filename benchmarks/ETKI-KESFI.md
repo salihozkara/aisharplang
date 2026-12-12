@@ -1,5 +1,7 @@
 # Etki keşfi ve görev başarısı
 
+[Ölçüm rehberi](README.tr.md)
+
 ## Ölçülen değişim
 
 Adlandırılmış komutlarla, önceden başarısız olan **modül politikası** ve **bilinmeyen çağrı** görevlerinde iki model de her iki dilde 0/3’ten 3/3’e çıktı. Qwen3’te üç görevin tamamı iki dilde de geçti. Qwen2.5’te ödeme düzenlemesi hâlâ 0/3 kaldı. Dizi protokolünde Qwen2.5 politika görevini geçti, bilinmeyen çağrı görevini tamamlayamadı.

@@ -1,5 +1,7 @@
 # Etki düzenleme karşılaştırması
 
+[Ölçüm rehberi](README.tr.md)
+
 Etki keşfi araçları eklendikten sonra aynı görevler ve modeller yeniden çalıştırıldı. [Önce/sonra karşılaştırması](ETKI-KESFI.md)
 
 ## Sonuç
@@ -51,6 +53,9 @@ python.exe benchmarks/agent_bench.py --self-test
 python.exe benchmarks/agent_bench.py --url $serverUrl --protocol named --interface baseline --result $resultFile
 ```
 
-Sunucu sürümü `b13171-88405c1af` kullanıldı. Modellerin indirilen sürümleri [Qwen2.5-Coder-3B-Instruct Q4_K_M](https://huggingface.co/bartowski/Qwen2.5-Coder-3B-Instruct-GGUF/tree/7c137640ef0332dfedb229f2504c58d83ed4307a) ve [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9) olarak sabitlendi.
+Sunucu sürümü `b13171-88405c1af` kullanıldı. Deneyde kullanılan model dosyalarına Hugging Face’in İngilizce sayfalarından ulaşabilirsiniz.
+
+- [Qwen2.5-Coder-3B-Instruct Q4_K_M](https://huggingface.co/bartowski/Qwen2.5-Coder-3B-Instruct-GGUF/tree/7c137640ef0332dfedb229f2504c58d83ed4307a)
+- [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9)
 
 İlk pilotta `--protocol array` kullanıldı. Bu şema iç içe dizilere izin verdiği için model geçerli JSON üretse de geçersiz araç çağrıları yapabildi. İkinci protokol `--protocol named`, işlem adını ve alanlarını yapılandırılmış çıktı şemasıyla sınırlar. Her dil aynı şemayı alır. Protokol değişikliği sonrası sonuçlar ayrı değerlendirilir.

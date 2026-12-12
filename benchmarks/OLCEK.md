@@ -1,5 +1,7 @@
 # Büyük modüllerde metot kapsamlı düzenleme
 
+[Ölçüm rehberi](README.tr.md)
+
 **10.000 yerel metot içindeki iki hedef çağrı, iki motorda da doğru değiştirildi.** AISharp’ta iki modelin altı denemesi için toplam token tüketimi 1.000 metotta 6.579, 10.000 metotta 6.867 oldu. Kaynak on kat büyürken tüketim %4,4 arttı. Bu deneyde ilgili dalın boyutu sabit kaldı.
 
 ## 1. Seçim neyi kapsıyor?

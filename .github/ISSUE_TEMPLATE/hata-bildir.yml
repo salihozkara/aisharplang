@@ -1,0 +1,26 @@
+name: Hata bildirin
+description: Derleyicide, komut satırında veya .NET ile entegrasyonda karşılaştığınız bir sorunu bildirin.
+title: "[Hata] "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: AISharp sürümü, işletim sistemi ve .NET SDK sürümü
+      description: Sürümleri öğrenmek için `aisharp --version` ve `dotnet --version` komutlarını çalıştırın.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Hatayı gösteren küçük bir örnek ve çalıştırdığınız komut
+      description: Yapay örnek veriler kullanın. Kişisel bilgileri ve erişim bilgilerini kaldırın.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Ne olmasını bekliyordunuz? Ne oldu?
+    validations:
+      required: true

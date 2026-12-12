@@ -1,0 +1,29 @@
+name: Projenizi paylaşın
+description: AISharp ile ne geliştirdiğinizi anlatın.
+title: "[Proje] "
+labels: ["showcase"]
+assignees: ["salihozkara"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paylaşım isteğe bağlıdır. Bu kayıt herkese açık olacak. Yalnızca paylaşma izniniz olan bilgileri ekleyin.
+  - type: input
+    id: project
+    attributes:
+      label: Proje adı
+      placeholder: Projem
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Ne geliştirdiniz veya değiştirdiniz?
+      description: AISharp’ı nasıl kullandığınızı, işinize yarayan özellikleri ve karşılaştığınız zorlukları anlatın.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Herkese açık bağlantı (isteğe bağlı)
+      description: Proje deposuna, bir demoya veya bir yazıya bağlantı verebilirsiniz.

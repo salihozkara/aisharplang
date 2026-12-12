@@ -1,5 +1,7 @@
 # Grup referanslarıyla görev başarısı ve token tüketimi
 
+[Ölçüm rehberi](README.tr.md)
+
 **AISharp’ta 28/36 olan başarı 36/36’ya çıktı ve toplam model tokenı %56,2 azaldı.** Aynı araçları verdiğimiz C# + Roslyn de 36/36’ya ulaştı. Yeni arayüzler arasında AISharp’ın tüketimi %1,1 daha düşük. Bu deneydeki büyük kazanç araç tasarımından geliyor.
 
 | Ölçüm | AISharp önce → sonra | C# + Roslyn önce → sonra |

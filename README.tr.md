@@ -1,12 +1,12 @@
 # AISharp
 
-[English](README.md) · [CLI kılavuzu](docs/CLI.md) · [Katkıda bulunma](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+[English](README.md) · [CLI kılavuzu](docs/CLI.tr.md) · [Ölçüm rehberi](benchmarks/README.tr.md) · [Katkıda bulunma](CONTRIBUTING.tr.md) · [Apache 2.0 özeti](docs/LISANS.md)
 
 AISharp, ajanların .NET modülleri yazması, sorgulaması ve düzenlemesi için küçük bir dildir. `.ais` dosyası program ağacının kompakt metin gösterimidir. CLI aynı ağacı tip denetimi, etki analizi, düğüm düzenleme ve C# üretimi için kullanır. MSBuild üretilen C# kodunu tüketici projesinin assembly’sine derler.
 
 ## Örneği çalıştırma
 
-[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ile proje kökünden tek komutta deneyebilirsiniz. Demo gömülü örneği bellekte çalıştırır. Modele, API anahtarına veya veritabanına ihtiyaç duymaz.
+[.NET 10 SDK’yı kurduktan](https://learn.microsoft.com/tr-tr/dotnet/core/install/) sonra proje kökünde aşağıdaki komutu çalıştırın. Demo gömülü örneği bellekte çalıştırır. Modele, API anahtarına veya veritabanına ihtiyaç duymaz.
 
 ```powershell
 dotnet run --project src/AISharp -- demo
@@ -48,7 +48,7 @@ dotnet $cli edit $copy.FullName Submit /args/1 $function.revision 45
 dotnet $cli ast $copy.FullName Submit /args/1
 ```
 
-`ast` tiplenmiş düğümü ve kaynak revizyonunu JSON olarak döndürür. Yollar, fonksiyon gövdesine göre JSON Pointer kullanır. `/args/1` ikinci argümanı seçer. CLI’da `.` kök düğümdür. `edit` bir tam ifadeyi değiştirir, modülün tamamını tekrar doğrular ve dosyayı atomik olarak yazar. Eski revizyon, geçersiz yol, tip hatası veya etki ihlalinde kaynak korunur. Aynı fiziksel yola normal dosya adıyla erişen CLI düzenlemeleri seri uygulanır. [JSON Pointer, RFC 6901](https://www.rfc-editor.org/rfc/rfc6901)
+`ast` tiplenmiş düğümü ve kaynak revizyonunu JSON olarak döndürür. [AST yolları](docs/CLI.tr.md#ast-yolları) fonksiyon gövdesinden başlar. `.` kök düğümü, `/args/1` ikinci argümanı seçer. `edit` bir tam ifadeyi değiştirir, modülün tamamını tekrar doğrular ve dosyayı atomik olarak yazar. Eski revizyon, geçersiz yol, tip hatası veya etki ihlalinde kaynak korunur. Aynı fiziksel yola normal dosya adıyla erişen CLI düzenlemeleri seri uygulanır.
 
 ### Ajan için kısa grup referansları
 
@@ -174,4 +174,4 @@ Grup referansları ve oturuma göre değişen araç şeması, önceki görevlerd
 
 ## Lisans ve paylaşım
 
-Proje [Apache 2.0](LICENSE) lisanslıdır. AISharp üzerine bir proje, deney veya araç geliştirirseniz [projenizi paylaşın](https://github.com/salihozkara/aisharplang/issues/new?template=share-your-project.yml). Formdan gönderdiğiniz mesaj herkese açıktır. Paylaşım tamamen isteğe bağlıdır.
+Proje [Apache 2.0](docs/LISANS.md) lisanslıdır. AISharp üzerine bir proje, deney veya araç geliştirirseniz [projenizi paylaşın](https://github.com/salihozkara/aisharplang/issues/new?template=proje-paylas.yml). Formdan gönderdiğiniz mesaj herkese açıktır. Paylaşım tamamen isteğe bağlıdır.
