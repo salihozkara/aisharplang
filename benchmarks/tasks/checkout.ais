@@ -1,0 +1,8 @@
+M CheckoutFlow
+X Read int int id ! db.read:Orders
+X Probe int int id
+X Ping int int id
+F GetOrder int int id = (Read id)
+F Evaluate int int id = (Probe id)
+F Checkout int int id = (+ (GetOrder id) (Evaluate id))
+F Health int int id = (Ping id)

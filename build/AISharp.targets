@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <_AISharpProject>$(MSBuildThisFileDirectory)../src/AISharp/AISharp.csproj</_AISharpProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(_AISharpProject)" ReferenceOutputAssembly="false"
+                      OutputItemType="_AISharpCompiler" Private="false" />
+  </ItemGroup>
+  <Target Name="_AISharpPrepareSource">
+    <Error Condition="'$(AISharpSource)' == ''" Text="Set AISharpSource to the module file." />
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <!-- Switching to an older module must invalidate the generated file. -->
+    <WriteLinesToFile File="$(IntermediateOutputPath)AISharp.source.cache" Lines="$(AISharpSource)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)AISharp.source.cache" />
+    </ItemGroup>
+  </Target>
+  <Target Name="AISharpGenerate" DependsOnTargets="_AISharpPrepareSource;ResolveProjectReferences"
+          Inputs="$(AISharpSource);$(IntermediateOutputPath)AISharp.source.cache;@(_AISharpCompiler);$(MSBuildThisFileFullPath)"
+          Outputs="$(IntermediateOutputPath)AISharp.g.cs">
+    <Exec Command="dotnet &quot;@(_AISharpCompiler)&quot; emit &quot;$(AISharpSource)&quot; &quot;$(IntermediateOutputPath)AISharp.g.cs&quot;" />
+  </Target>
+  <Target Name="AISharpInclude" BeforeTargets="CoreCompile" DependsOnTargets="AISharpGenerate">
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)AISharp.g.cs" />
+      <FileWrites Include="$(IntermediateOutputPath)AISharp.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

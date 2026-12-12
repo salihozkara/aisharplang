@@ -1,0 +1,7 @@
+M FareDesk
+X Fare int int route ! db.read:Fares
+X Tax int int route ! db.read:Taxes
+X Store int int route ! db.write:Fares
+F BasePrice int int route = (Fare route)
+F Surcharge int int route = (Tax route)
+F Quote int int route = (+ (BasePrice route) (Surcharge route))

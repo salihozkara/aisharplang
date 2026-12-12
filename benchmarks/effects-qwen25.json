@@ -1,0 +1,1550 @@
+{
+  "model_alias": "bench-qwen",
+  "model_file": "Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf",
+  "protocol": "named",
+  "llama_cpp": "b13171-88405c1af",
+  "context_window": 8192,
+  "temperature": 0.2,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_turns": 6,
+  "max_output_per_turn": 160,
+  "runs": [
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 992,
+        "output": 92,
+        "tool": 104
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 181,
+            "total_tokens": 211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 223,
+            "total_tokens": 250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown or stale handle 'http.send'; run find again\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 273,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 315,
+            "total_tokens": 325,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1766,
+        "output": 157,
+        "tool": 203
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 182,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 224,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"The given key 'http.send' was not present in the dictionary.\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 277,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 319,
+            "total_tokens": 344,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 361,
+            "total_tokens": 386,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 403,
+            "total_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1590,
+        "output": 118,
+        "tool": 156
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 175,
+            "total_tokens": 198,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 211,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 247,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 283,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 319,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 355,
+            "total_tokens": 374,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1569,
+        "output": 112,
+        "tool": 150
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 174,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 209,
+            "total_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 244,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 279,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 314,
+            "total_tokens": 332,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 349,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1276,
+        "output": 114,
+        "tool": 125
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"customer\"\n}",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 173,
+            "total_tokens": 204,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"product\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 214,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"quantity\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 255,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"paymentMethod\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 296,
+            "total_tokens": 321,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 338,
+            "total_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1281,
+        "output": 111,
+        "tool": 125
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"customer\"\n}",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 174,
+            "total_tokens": 202,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"product\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 215,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"quantity\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 256,
+            "total_tokens": 280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"paymentMethod\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 297,
+            "total_tokens": 322,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 339,
+            "total_tokens": 349,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1374,
+        "output": 118,
+        "tool": 150
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 182,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 224,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"The given key 'http.send' was not present in the dictionary.\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 277,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 319,
+            "total_tokens": 345,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"The given key 'http.send' was not present in the dictionary.\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 372,
+            "total_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7",
+      "finished": true
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1349,
+        "output": 117,
+        "tool": 136
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 181,
+            "total_tokens": 211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 223,
+            "total_tokens": 250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown or stale handle 'http.send'; run find again\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 273,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 315,
+            "total_tokens": 340,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 357,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a",
+      "finished": true
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1569,
+        "output": 112,
+        "tool": 150
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 174,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 209,
+            "total_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 244,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 279,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 314,
+            "total_tokens": 332,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 349,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1590,
+        "output": 118,
+        "tool": 156
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 175,
+            "total_tokens": 198,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 211,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 247,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 283,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 319,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 355,
+            "total_tokens": 374,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1661,
+        "output": 150,
+        "tool": 188
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"customer\"\n}",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 174,
+            "total_tokens": 202,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"product\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 215,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"quantity\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 256,
+            "total_tokens": 280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"paymentMethod\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 297,
+            "total_tokens": 322,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"order\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 339,
+            "total_tokens": 363,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"shippingAddress\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 380,
+            "total_tokens": 405,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1276,
+        "output": 111,
+        "tool": 125
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"customer\"\n}",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 173,
+            "total_tokens": 201,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"product\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 214,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"quantity\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 255,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"paymentMethod\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 296,
+            "total_tokens": 321,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 338,
+            "total_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219",
+      "finished": true
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 992,
+        "output": 92,
+        "tool": 104
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 181,
+            "total_tokens": 211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 223,
+            "total_tokens": 250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown or stale handle 'http.send'; run find again\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 273,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 315,
+            "total_tokens": 325,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1766,
+        "output": 157,
+        "tool": 203
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 182,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"set\",\n  \"handles\": [\"http.send\"],\n  \"expression\": \"45\"\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 224,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"The given key 'http.send' was not present in the dictionary.\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 277,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 319,
+            "total_tokens": 344,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 361,
+            "total_tokens": 386,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"http.send\",\n  \"parameter\": \"timeout\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 403,
+            "total_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1590,
+        "output": 118,
+        "tool": 156
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 175,
+            "total_tokens": 198,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 211,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 247,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 283,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 319,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"Allow('Lookup')\"\n}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 355,
+            "total_tokens": 374,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1569,
+        "output": 112,
+        "tool": 150
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 174,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 209,
+            "total_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 244,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 279,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 314,
+            "total_tokens": 332,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "{\n  \"op\": \"policy\",\n  \"declaration\": \"allow Lookup\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 349,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1276,
+        "output": 111,
+        "tool": 125
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"customer\"\n}",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 173,
+            "total_tokens": 201,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"product\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 214,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"quantity\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 255,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"paymentMethod\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 296,
+            "total_tokens": 321,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 338,
+            "total_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1283,
+        "output": 115,
+        "tool": 126
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"customer\"\n}",
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 174,
+            "total_tokens": 205,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"order\"\n}",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 215,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"paymentMethod\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 256,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"find\",\n  \"effect\": \"Checkout\",\n  \"parameter\": \"shippingAddress\"\n}",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 298,
+            "total_tokens": 323,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 340,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18",
+      "finished": true
+    }
+  ]
+}

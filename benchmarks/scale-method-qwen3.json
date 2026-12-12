@@ -1,0 +1,691 @@
+{
+  "model_alias": "bench-qwen",
+  "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "protocol": "named",
+  "interface": "scoped",
+  "llama_cpp": "b13171-88405c1af",
+  "context_window": 8192,
+  "suite": "scale",
+  "temperature": 0.2,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_turns": 6,
+  "max_output_per_turn": 160,
+  "runs": [
+    {
+      "lane": "AISharp",
+      "task": "1000",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1009,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 260,
+            "total_tokens": 282,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 356,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 393,
+            "total_tokens": 399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "1c3e86cdf7569811211be9afb86b9270b69761e0e18ffeae2f807e83a430193e",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "ce9d33535fa64a77f1cb1c42c318305353dd0628a6c477c6c74502bce7e0832b"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "1000",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1012,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 261,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 357,
+            "total_tokens": 380,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 394,
+            "total_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "3eeb1f29f2240ead1022aa274ca4f8ee534251898231a5012cfeee15b7777ff0",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "ce9d33535fa64a77f1cb1c42c318305353dd0628a6c477c6c74502bce7e0832b"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "10000",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1060,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 277,
+            "total_tokens": 299,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 373,
+            "total_tokens": 396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 410,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "e78496c5218f168f5f3a637caa196a26e48a8b1579b6932347d275bdef37cbb7",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "3ed40ec1ecf67a85596c3ca1d6b3cb70854f60c2d4e1e30acb265a90076ac571"
+    },
+    {
+      "lane": "AISharp",
+      "task": "10000",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1057,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 276,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 372,
+            "total_tokens": 395,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 409,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "f81da87b264556c82ed451eef968a1772c949b7f311696ee7a87dc21936e7f8a",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "3ed40ec1ecf67a85596c3ca1d6b3cb70854f60c2d4e1e30acb265a90076ac571"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "1000",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1012,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 261,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 357,
+            "total_tokens": 380,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 394,
+            "total_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "3eeb1f29f2240ead1022aa274ca4f8ee534251898231a5012cfeee15b7777ff0",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "ce9d33535fa64a77f1cb1c42c318305353dd0628a6c477c6c74502bce7e0832b"
+    },
+    {
+      "lane": "AISharp",
+      "task": "1000",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1009,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 260,
+            "total_tokens": 282,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 356,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 393,
+            "total_tokens": 399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "1c3e86cdf7569811211be9afb86b9270b69761e0e18ffeae2f807e83a430193e",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "ce9d33535fa64a77f1cb1c42c318305353dd0628a6c477c6c74502bce7e0832b"
+    },
+    {
+      "lane": "AISharp",
+      "task": "10000",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1057,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 276,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 372,
+            "total_tokens": 395,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 409,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "f81da87b264556c82ed451eef968a1772c949b7f311696ee7a87dc21936e7f8a",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "3ed40ec1ecf67a85596c3ca1d6b3cb70854f60c2d4e1e30acb265a90076ac571"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "10000",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1060,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 277,
+            "total_tokens": 299,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 373,
+            "total_tokens": 396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 410,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "e78496c5218f168f5f3a637caa196a26e48a8b1579b6932347d275bdef37cbb7",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "3ed40ec1ecf67a85596c3ca1d6b3cb70854f60c2d4e1e30acb265a90076ac571"
+    },
+    {
+      "lane": "AISharp",
+      "task": "1000",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1009,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 260,
+            "total_tokens": 282,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 356,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 393,
+            "total_tokens": 399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "1c3e86cdf7569811211be9afb86b9270b69761e0e18ffeae2f807e83a430193e",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "ce9d33535fa64a77f1cb1c42c318305353dd0628a6c477c6c74502bce7e0832b"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "1000",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1012,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 261,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 357,
+            "total_tokens": 380,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 394,
+            "total_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "3eeb1f29f2240ead1022aa274ca4f8ee534251898231a5012cfeee15b7777ff0",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "ce9d33535fa64a77f1cb1c42c318305353dd0628a6c477c6c74502bce7e0832b"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "10000",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1060,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 277,
+            "total_tokens": 299,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 373,
+            "total_tokens": 396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 410,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "e78496c5218f168f5f3a637caa196a26e48a8b1579b6932347d275bdef37cbb7",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "3ed40ec1ecf67a85596c3ca1d6b3cb70854f60c2d4e1e30acb265a90076ac571"
+    },
+    {
+      "lane": "AISharp",
+      "task": "10000",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1057,
+        "output": 51,
+        "tool": 113
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"slice_argument\",\"method\":\"Checkout\",\"effect\":\"http.send:Payments\",\"parameter\":\"timeout\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 276,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"30\",\"count\":2,\"sites\":[[\"Checkout\",\"Charge\",\"Pay\",\"Send\"],[\"Checkout\",\"Retry\",\"Resend\",\"Send\"]]},{\"value\":\"15\",\"count\":1,\"sites\":[[\"Checkout\",\"Fast\",\"Send\"]]}],\"shared\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"30\",\"new_value\":\"45\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 372,
+            "total_tokens": 395,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":2}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 409,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_source": true,
+        "done": true
+      },
+      "fixture_sha256": "f81da87b264556c82ed451eef968a1772c949b7f311696ee7a87dc21936e7f8a",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "3ed40ec1ecf67a85596c3ca1d6b3cb70854f60c2d4e1e30acb265a90076ac571"
+    }
+  ]
+}

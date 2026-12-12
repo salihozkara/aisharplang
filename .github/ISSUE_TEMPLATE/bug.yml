@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible compiler, CLI or integration problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: AISharp version, operating system and .NET SDK version
+      description: Run aisharp --version and dotnet --version.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal example and command
+      description: Use a small synthetic module. Remove any private data or credentials.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

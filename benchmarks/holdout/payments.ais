@@ -1,0 +1,8 @@
+M ThumbnailWorkers
+X Pull int int worker int batchSize ! queue.pull:Thumbnails
+X Resume int int batchSize int worker ! queue.pull:Thumbnails
+X Fetch int int worker int batchSize ! queue.pull:Captions
+F Start int int worker = (Pull worker 8)
+F Preview int int worker = (Pull worker 2)
+F Refill int int worker = (+ (Resume 8 worker) (Pull 8 8))
+F Captions int int worker = (Fetch worker 8)

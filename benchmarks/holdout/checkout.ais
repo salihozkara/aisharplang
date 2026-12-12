@@ -1,0 +1,8 @@
+M AudioStudio
+X Track int int clip ! db.read:Tracks
+X Diagnose int int clip
+X Render int int clip
+F Inspect int int clip = (Diagnose clip)
+F Decode int int clip = (Render clip)
+F Mix int int clip = (Decode clip)
+F Export int int clip = (+ (Track clip) (Mix clip))

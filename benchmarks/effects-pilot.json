@@ -1,0 +1,1325 @@
+{
+  "model_alias": "bench-qwen",
+  "model_file": "Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf",
+  "llama_cpp": "b13171-88405c1af",
+  "context_window": 8192,
+  "temperature": 0.2,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_turns": 6,
+  "max_output_per_turn": 160,
+  "runs": [
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1809,
+        "output": 100,
+        "tool": 162
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 209,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 246,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 283,
+            "total_tokens": 299,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 320,
+            "total_tokens": 336,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 357,
+            "total_tokens": 373,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 394,
+            "total_tokens": 410,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1815,
+        "output": 100,
+        "tool": 162
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 210,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 247,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 284,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 321,
+            "total_tokens": 337,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 358,
+            "total_tokens": 374,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 395,
+            "total_tokens": 411,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1788,
+        "output": 106,
+        "tool": 168
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"policy\", \"declaration\"],\n  [\"allow\", \"Lookup\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 203,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"],\n  [\"allow\", \"Lookup\"]\n]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 241,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"],\n  [\"allow\", \"Lookup\"]\n]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 279,
+            "total_tokens": 296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"],\n  [\"allow\", \"Lookup\"]\n]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 317,
+            "total_tokens": 334,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"],\n  [\"allow\", \"Lookup\"]\n]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 355,
+            "total_tokens": 372,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"],\n  [\"allow\", \"Lookup\"]\n]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 393,
+            "total_tokens": 410,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 1637,
+        "output": 60,
+        "tool": 118
+      },
+      "trace": [
+        {
+          "response": "[\"policy\",\"declaration\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 202,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"invalid module policy declaration\"}"
+        },
+        {
+          "response": "[\"policy\",\"declaration\",\"allow\",\"Lookup\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 225,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"policy\",\"declaration\",\"allow\",\"Lookup\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 256,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"policy\",\"declaration\",\"allow\",\"Lookup\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 287,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"policy\",\"declaration\",\"allow\",\"Lookup\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 318,
+            "total_tokens": 328,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"policy\",\"declaration\",\"allow\",\"Lookup\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 349,
+            "total_tokens": 359,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 201,
+        "output": 21,
+        "tool": 0
+      },
+      "trace": [
+        {
+          "response": "[\"done\", [\"Checkout\", \"GetOrderDetails\", \"ProcessPayment\", \"SendConfirmationEmail\"]]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 201,
+            "total_tokens": 222,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 17,
+      "success": false,
+      "counts": {
+        "input": 202,
+        "output": 23,
+        "tool": 0
+      },
+      "trace": [
+        {
+          "response": "[\"done\", [\"Checkout\", \"Method1\", \"Method2\", \"Method3\"]]",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 202,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 2175,
+        "output": 190,
+        "tool": 252
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"encoding\", \"json\"],\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"],\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"],\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"]\n]",
+          "usage": {
+            "completion_tokens": 80,
+            "prompt_tokens": 210,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"]\n]",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 307,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"]\n]",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 350,
+            "total_tokens": 372,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"]\n]",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 393,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"]\n]",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 436,
+            "total_tokens": 458,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"encoding\", \"json\"]\n]",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 479,
+            "total_tokens": 501,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1884,
+        "output": 131,
+        "tool": 192
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"{timeout: 45}\"]\n]",
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 209,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"{timeout: 45}\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 251,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"{timeout: 45}\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 293,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"{timeout: 45}\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 335,
+            "total_tokens": 356,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"{timeout: 45}\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 377,
+            "total_tokens": 398,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"{timeout: 45}\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 419,
+            "total_tokens": 440,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1677,
+        "output": 64,
+        "tool": 126
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 202,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 233,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 264,
+            "total_tokens": 274,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 295,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 326,
+            "total_tokens": 336,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 357,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 1683,
+        "output": 64,
+        "tool": 126
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 203,
+            "total_tokens": 217,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 234,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 265,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 296,
+            "total_tokens": 306,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 327,
+            "total_tokens": 337,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 358,
+            "total_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 202,
+        "output": 4,
+        "tool": 0
+      },
+      "trace": [
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 202,
+            "total_tokens": 206,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18",
+      "finished": true
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 29,
+      "success": false,
+      "counts": {
+        "input": 201,
+        "output": 4,
+        "tool": 0
+      },
+      "trace": [
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 201,
+            "total_tokens": 205,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219",
+      "finished": true
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1771,
+        "output": 69,
+        "tool": 130
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 209,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"45\"]\n]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 246,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"done\"]\n]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 287,
+            "total_tokens": 294,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"done\"]\n]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 315,
+            "total_tokens": 322,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"done\"]\n]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 343,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"done\"]\n]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 371,
+            "total_tokens": 378,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 2247,
+        "output": 244,
+        "tool": 270
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 210,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"set\", \"http.send:Payments\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", \"timeout\", ",
+          "usage": {
+            "completion_tokens": 160,
+            "prompt_tokens": 247,
+            "total_tokens": 407,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 392,
+            "total_tokens": 408,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 429,
+            "total_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 466,
+            "total_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"find\", \"http.send:Payments\", \"parameter\"]\n]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 503,
+            "total_tokens": 519,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7",
+      "finished": false
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1683,
+        "output": 64,
+        "tool": 126
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 203,
+            "total_tokens": 217,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 234,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 265,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 296,
+            "total_tokens": 306,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 327,
+            "total_tokens": 337,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 358,
+            "total_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 1677,
+        "output": 64,
+        "tool": 126
+      },
+      "trace": [
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 202,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 233,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 264,
+            "total_tokens": 274,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 295,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 326,
+            "total_tokens": 336,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\n  [\"policy\", \"declaration\"]\n]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 357,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": false,
+        "write_diagnostic": ""
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08",
+      "finished": false
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 201,
+        "output": 21,
+        "tool": 0
+      },
+      "trace": [
+        {
+          "response": "[\"done\", [\"Checkout\", \"GetProductDetails\", \"GetCustomerDetails\", \"PlaceOrder\"]]",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 201,
+            "total_tokens": 222,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219",
+      "finished": true
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 43,
+      "success": false,
+      "counts": {
+        "input": 202,
+        "output": 23,
+        "tool": 0
+      },
+      "trace": [
+        {
+          "response": "[\"done\", [\"Checkout\", \"GetProduct\", \"GetPrice\", \"CalculateTotal\"]]",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 202,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18",
+      "finished": true
+    }
+  ],
+  "protocol": "array"
+}

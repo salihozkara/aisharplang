@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/AISharp/AISharp.csproj" />
+  <Project Path="samples/Refunds/Refunds.csproj" />
+</Solution>

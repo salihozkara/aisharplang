@@ -1,0 +1,391 @@
+{
+  "model_alias": "bench-qwen",
+  "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "protocol": "named",
+  "interface": "scoped",
+  "llama_cpp": "b13171-88405c1af",
+  "context_window": 8192,
+  "suite": "scale",
+  "temperature": 0.2,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_turns": 6,
+  "max_output_per_turn": 160,
+  "runs": [
+    {
+      "lane": "AISharp",
+      "task": "1000",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 1796,
+        "output": 73,
+        "tool": 385
+      },
+      "trace": [
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 142,
+            "total_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 178,
+            "total_tokens": 193,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"catalog\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 214,
+            "total_tokens": 221,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Charge\",\"Checkout\",\"Fast\",\"Notify\",\"Other1\",\"Other10\",\"Other100\",\"Other101\",\"Other102\",\"Other103\",\"Other104\",\"Other105\",\"Other106\",\"Other107\",\"Other108\",\"Other109\",\"Other11\",\"Other110\",\"Other111\",\"Other112\",\"Other113\",\"Other114\",\"Other115\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":true}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 351,
+            "total_tokens": 366,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"catalog\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 387,
+            "total_tokens": 394,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Charge\",\"Checkout\",\"Fast\",\"Notify\",\"Other1\",\"Other10\",\"Other100\",\"Other101\",\"Other102\",\"Other103\",\"Other104\",\"Other105\",\"Other106\",\"Other107\",\"Other108\",\"Other109\",\"Other11\",\"Other110\",\"Other111\",\"Other112\",\"Other113\",\"Other114\",\"Other115\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":true}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"Checkout\"}",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 524,
+            "total_tokens": 538,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"witnesses\":{\"http.send:Audit\":[\"Checkout\",\"Audit\",\"Notify\"],\"http.send:Payments\":[\"Checkout\",\"Fast\",\"Send\"]}}"
+        }
+      ],
+      "oracle": {
+        "exact_source": false,
+        "done": false
+      },
+      "fixture_sha256": "1c3e86cdf7569811211be9afb86b9270b69761e0e18ffeae2f807e83a430193e",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "5c247583b25070e27d36af1eeb207a15e1da3654565209d2cc1b102ddfd2af6c"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "1000",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 1396,
+        "output": 89,
+        "tool": 154
+      },
+      "trace": [
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 143,
+            "total_tokens": 158,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 179,
+            "total_tokens": 194,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 215,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 251,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"checkout\"}",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 287,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'checkout'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 321,
+            "total_tokens": 336,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        }
+      ],
+      "oracle": {
+        "exact_source": false,
+        "done": false
+      },
+      "fixture_sha256": "3eeb1f29f2240ead1022aa274ca4f8ee534251898231a5012cfeee15b7777ff0",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "5c247583b25070e27d36af1eeb207a15e1da3654565209d2cc1b102ddfd2af6c"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "10000",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 1396,
+        "output": 89,
+        "tool": 154
+      },
+      "trace": [
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 143,
+            "total_tokens": 158,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 179,
+            "total_tokens": 194,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 215,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 251,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"checkout\"}",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 287,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'checkout'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 321,
+            "total_tokens": 336,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        }
+      ],
+      "oracle": {
+        "exact_source": false,
+        "done": false
+      },
+      "fixture_sha256": "e78496c5218f168f5f3a637caa196a26e48a8b1579b6932347d275bdef37cbb7",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "5c247583b25070e27d36af1eeb207a15e1da3654565209d2cc1b102ddfd2af6c"
+    },
+    {
+      "lane": "AISharp",
+      "task": "10000",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 1860,
+        "output": 73,
+        "tool": 417
+      },
+      "trace": [
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 142,
+            "total_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 178,
+            "total_tokens": 193,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"catalog\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 214,
+            "total_tokens": 221,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Charge\",\"Checkout\",\"Fast\",\"Notify\",\"Other1\",\"Other10\",\"Other100\",\"Other1000\",\"Other1001\",\"Other1002\",\"Other1003\",\"Other1004\",\"Other1005\",\"Other1006\",\"Other1007\",\"Other1008\",\"Other1009\",\"Other101\",\"Other1010\",\"Other1011\",\"Other1012\",\"Other1013\",\"Other1014\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":true}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"http_send\"}",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 367,
+            "total_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http_send'; use catalog\"}"
+        },
+        {
+          "response": "{\"op\": \"catalog\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 403,
+            "total_tokens": 410,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Charge\",\"Checkout\",\"Fast\",\"Notify\",\"Other1\",\"Other10\",\"Other100\",\"Other1000\",\"Other1001\",\"Other1002\",\"Other1003\",\"Other1004\",\"Other1005\",\"Other1006\",\"Other1007\",\"Other1008\",\"Other1009\",\"Other101\",\"Other1010\",\"Other1011\",\"Other1012\",\"Other1013\",\"Other1014\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":true}"
+        },
+        {
+          "response": "{\"op\": \"method_effects\", \"method\": \"Checkout\"}",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 556,
+            "total_tokens": 570,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"witnesses\":{\"http.send:Audit\":[\"Checkout\",\"Audit\",\"Notify\"],\"http.send:Payments\":[\"Checkout\",\"Fast\",\"Send\"]}}"
+        }
+      ],
+      "oracle": {
+        "exact_source": false,
+        "done": false
+      },
+      "fixture_sha256": "f81da87b264556c82ed451eef968a1772c949b7f311696ee7a87dc21936e7f8a",
+      "task_sha256": "ec79e0a7e5a8168a9a59dd3a465e8823abb77828a744c093486e532fa6c2b7b7",
+      "guide_sha256": "5c247583b25070e27d36af1eeb207a15e1da3654565209d2cc1b102ddfd2af6c"
+    }
+  ]
+}

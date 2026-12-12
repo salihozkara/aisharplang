@@ -1,0 +1,8 @@
+M Refunds
+allow db.read:Orders http.send:Payments
+R Order int Id bool Paid
+X ReadOrder Order int id ! db.read:Orders
+X PostRefund bool int id int timeout ! http.send:Payments
+F Eligible bool Order order ! pure = (.Paid order)
+F Submit bool int id = (PostRefund id 30)
+F Refund bool int id = (if (Eligible (ReadOrder id)) (Submit id) false)

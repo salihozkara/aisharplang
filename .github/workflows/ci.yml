@@ -1,0 +1,44 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_GENERATE_ASPNET_CERTIFICATE: "false"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: dotnet build AISharp.slnx -c Release
+      - run: dotnet run -c Release --no-build --project src/AISharp -- demo
+      - run: dotnet run -c Release --no-build --project samples/Refunds
+      - name: Test compiler, edits, MSBuild and local tool installation
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Check both analysis engines against the original tasks
+        run: python benchmarks/agent_bench.py --self-test
+      - name: Check both analysis engines against the holdout tasks
+        run: python benchmarks/agent_bench.py --suite holdout --self-test
+      - run: python benchmarks/compare_discovery.py --stage grouped
+      - run: python benchmarks/slice_scale.py --agents

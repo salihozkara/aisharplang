@@ -1,0 +1,40 @@
+[
+  {
+    "methods_including_import": 1000,
+    "milliseconds": {
+      "after": [
+        98.18,
+        98.36,
+        97.09
+      ],
+      "before": [
+        240.94,
+        228.36,
+        220.83
+      ]
+    },
+    "median_ms": {
+      "after": 98.18,
+      "before": 228.36
+    }
+  },
+  {
+    "methods_including_import": 10000,
+    "milliseconds": {
+      "after": [
+        292.31,
+        201.78,
+        188.07
+      ],
+      "before": [
+        8793.54,
+        11398.7,
+        12847.66
+      ]
+    },
+    "median_ms": {
+      "after": 201.78,
+      "before": 11398.7
+    }
+  }
+]

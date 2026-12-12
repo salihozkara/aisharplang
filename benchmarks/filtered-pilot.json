@@ -1,0 +1,1441 @@
+{
+  "model_alias": "bench-qwen",
+  "model_file": "Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf",
+  "protocol": "array",
+  "interface": "filtered",
+  "llama_cpp": "b13171-88405c1af",
+  "context_window": 8192,
+  "temperature": 0.2,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_turns": 6,
+  "max_output_per_turn": 160,
+  "runs": [
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2082,
+        "output": 86,
+        "tool": 163
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\", \"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 252,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 286,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\", [\"http.send:Audit\", \"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 331,
+            "total_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"find_argument\", \"http.send:Payments\", \"timeout\", \"\"]",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 369,
+            "total_tokens": 389,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"set\", [\"http.send:Payments\"], \"45\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 402,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown or stale handle 'http.send:Payments'; run find again\"}"
+        },
+        {
+          "response": "[\"find_argument\", \"http.send:Payments\", \"timeout\", \"\"]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 442,
+            "total_tokens": 458,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 17,
+      "success": false,
+      "finished": true,
+      "counts": {
+        "input": 1242,
+        "output": 40,
+        "tool": 87
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\", \"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 253,
+            "total_tokens": 268,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 287,
+            "total_tokens": 291,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\", [\"http.send:Audit\", \"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 332,
+            "total_tokens": 349,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 370,
+            "total_tokens": 374,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1188,
+        "output": 30,
+        "tool": 70
+      },
+      "trace": [
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 246,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Load\",\"Lookup\"],\"effects\":[\"db.read:Orders\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"Load\"]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 278,
+            "total_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Load\",\"effects\":[\"db.read:Orders\"],\"witnesses\":{\"db.read:Orders\":[\"Load\"]}}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"db.read:Orders\"]]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 318,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Orders\"]}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 346,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": true,
+        "write_diagnostic": "module forbids db.write:Orders via Future -> Inner -> Persist"
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3"
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1184,
+        "output": 30,
+        "tool": 70
+      },
+      "trace": [
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 245,
+            "total_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Load\",\"Lookup\"],\"effects\":[\"db.read:Orders\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"Load\"]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 277,
+            "total_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Load\",\"effects\":[\"db.read:Orders\"],\"witnesses\":{\"db.read:Orders\":[\"Load\"]}}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"db.read:Orders\"]]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 317,
+            "total_tokens": 328,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Orders\"]}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 345,
+            "total_tokens": 349,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": true,
+        "write_diagnostic": "aisharp: line 7 (Future): module forbids db.write:Orders via Future -> Inner -> Persist"
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08"
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2077,
+        "output": 63,
+        "tool": 164
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"Checkout\"]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 244,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Checkout\",\"effects\":[\"db.read:Orders\",\"unknown\"],\"witnesses\":{\"db.read:Orders\":[\"Checkout\",\"GetOrder\",\"Read\"],\"unknown\":[\"Checkout\",\"Evaluate\",\"Probe\"]}}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 299,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"set\",\"Checkout\",\"Evaluate\",\"Probe\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 330,
+            "total_tokens": 340,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 361,
+            "total_tokens": 365,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Checkout\",\"Evaluate\",\"GetOrder\",\"Health\",\"Ping\",\"Probe\",\"Read\"],\"effects\":[\"db.read:Orders\",\"unknown\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 406,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"set\",\"Checkout\",\"Evaluate\",\"Probe\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 437,
+            "total_tokens": 447,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 17,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2083,
+        "output": 63,
+        "tool": 164
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"Checkout\"]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 245,
+            "total_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Checkout\",\"effects\":[\"db.read:Orders\",\"unknown\"],\"witnesses\":{\"db.read:Orders\":[\"Checkout\",\"GetOrder\",\"Read\"],\"unknown\":[\"Checkout\",\"Evaluate\",\"Probe\"]}}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 300,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"set\",\"Checkout\",\"Evaluate\",\"Probe\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 331,
+            "total_tokens": 341,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 362,
+            "total_tokens": 366,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Checkout\",\"Evaluate\",\"GetOrder\",\"Health\",\"Ping\",\"Probe\",\"Read\"],\"effects\":[\"db.read:Orders\",\"unknown\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 407,
+            "total_tokens": 421,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"set\",\"Checkout\",\"Evaluate\",\"Probe\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 438,
+            "total_tokens": 448,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 29,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2085,
+        "output": 64,
+        "tool": 170
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 253,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 286,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"http.send:Audit\",\"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 331,
+            "total_tokens": 347,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"method_effects\",\"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 368,
+            "total_tokens": 378,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 401,
+            "total_tokens": 405,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"http.send:Audit\",\"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 446,
+            "total_tokens": 462,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7"
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 29,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2051,
+        "output": 60,
+        "tool": 162
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"http.send\"]",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 252,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 281,
+            "total_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"http.send:Audit\",\"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 326,
+            "total_tokens": 342,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"method_effects\",\"http.send\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 363,
+            "total_tokens": 371,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 392,
+            "total_tokens": 396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"http.send:Audit\",\"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 437,
+            "total_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a"
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1184,
+        "output": 30,
+        "tool": 70
+      },
+      "trace": [
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 245,
+            "total_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Load\",\"Lookup\"],\"effects\":[\"db.read:Orders\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"Load\"]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 277,
+            "total_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Load\",\"effects\":[\"db.read:Orders\"],\"witnesses\":{\"db.read:Orders\":[\"Load\"]}}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"db.read:Orders\"]]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 317,
+            "total_tokens": 328,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Orders\"]}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 345,
+            "total_tokens": 349,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": true,
+        "write_diagnostic": "aisharp: line 7 (Future): module forbids db.write:Orders via Future -> Inner -> Persist"
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1188,
+        "output": 30,
+        "tool": 70
+      },
+      "trace": [
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 246,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Load\",\"Lookup\"],\"effects\":[\"db.read:Orders\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"Load\"]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 278,
+            "total_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Load\",\"effects\":[\"db.read:Orders\"],\"witnesses\":{\"db.read:Orders\":[\"Load\"]}}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"db.read:Orders\"]]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 318,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Orders\"]}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 346,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": true,
+        "write_diagnostic": "module forbids db.write:Orders via Future -> Inner -> Persist"
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 29,
+      "success": false,
+      "finished": true,
+      "counts": {
+        "input": 1245,
+        "output": 41,
+        "tool": 89
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\", \"Checkout\"]",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 245,
+            "total_tokens": 257,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Checkout\",\"effects\":[\"db.read:Orders\",\"unknown\"],\"witnesses\":{\"db.read:Orders\":[\"Checkout\",\"GetOrder\",\"Read\"],\"unknown\":[\"Checkout\",\"Evaluate\",\"Probe\"]}}"
+        },
+        {
+          "response": "[\"find_argument\", \"unknown\", \"db.read:Orders\", \"Read\"]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 301,
+            "total_tokens": 318,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"allow_effects\", [\"unknown\"]]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 335,
+            "total_tokens": 343,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 364,
+            "total_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18"
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 29,
+      "success": false,
+      "finished": true,
+      "counts": {
+        "input": 1232,
+        "output": 33,
+        "tool": 85
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"Checkout\"]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 244,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Checkout\",\"effects\":[\"db.read:Orders\",\"unknown\"],\"witnesses\":{\"db.read:Orders\":[\"Checkout\",\"GetOrder\",\"Read\"],\"unknown\":[\"Checkout\",\"Evaluate\",\"Probe\"]}}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 299,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"unknown\"]]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 330,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 359,
+            "total_tokens": 363,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219"
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 43,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2089,
+        "output": 68,
+        "tool": 174
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\", \"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 252,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 286,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\", [\"http.send:Audit\", \"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 331,
+            "total_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"method_effects\", \"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 369,
+            "total_tokens": 380,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 403,
+            "total_tokens": 407,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"allow_effects\", [\"http.send:Audit\", \"http.send:Payments\"]]",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 448,
+            "total_tokens": 465,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "b2b7600e947aa916c6289e5e287ce3267b4c8762c4133608b286816ae965210a"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 43,
+      "success": false,
+      "finished": false,
+      "counts": {
+        "input": 2121,
+        "output": 46,
+        "tool": 174
+      },
+      "trace": [
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 253,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 298,
+            "total_tokens": 308,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 331,
+            "total_tokens": 335,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 376,
+            "total_tokens": 386,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 409,
+            "total_tokens": 413,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Audit\",\"Fast\",\"Notify\",\"Pay\",\"Retry\",\"Send\"],\"effects\":[\"http.send:Audit\",\"http.send:Payments\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"http.send:Payments\"]",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 454,
+            "total_tokens": 464,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unknown method 'http.send:Payments'; use catalog\"}"
+        }
+      ],
+      "oracle": [
+        "pay 1 30",
+        "pay 2 30",
+        "pay 3 15",
+        "audit 4 30"
+      ],
+      "fixture_sha256": "1babbbbab0c74915841431e1a800c795c5297922bef95fb586701e81f79e26d7"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1188,
+        "output": 30,
+        "tool": 70
+      },
+      "trace": [
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 246,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Load\",\"Lookup\"],\"effects\":[\"db.read:Orders\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"method_effects\",\"Load\"]",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 278,
+            "total_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Load\",\"effects\":[\"db.read:Orders\"],\"witnesses\":{\"db.read:Orders\":[\"Load\"]}}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"db.read:Orders\"]]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 318,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Orders\"]}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 346,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": true,
+        "write_diagnostic": "module forbids db.write:Orders via Future -> Inner -> Persist"
+      },
+      "fixture_sha256": "ae4bf6723738e36e7448a264ac4f4dc256936037b47b16779d0740df634743f3"
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 1983,
+        "output": 57,
+        "tool": 116
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"Lookup\"]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 245,
+            "total_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Lookup\",\"effects\":[\"db.read:Orders\"],\"witnesses\":{\"db.read:Orders\":[\"Lookup\",\"Load\"]}}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"db.read:Orders\"]]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 287,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Orders\"]}"
+        },
+        {
+          "response": "[\"find_argument\",\"db.read:Orders\",\"Orders\",\"Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 315,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"set\",[\"db.read:Orders\"],[\"Orders\"]]",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 346,
+            "total_tokens": 359,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"catalog\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 379,
+            "total_tokens": 383,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"methods\":[\"Load\",\"Lookup\"],\"effects\":[\"db.read:Orders\"],\"truncated\":false}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 411,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "read_allowed": true,
+        "narrow_policy": true,
+        "write_diagnostic": "aisharp: line 7 (Future): module forbids db.write:Orders via Future -> Inner -> Persist"
+      },
+      "fixture_sha256": "bd62c2c5b891cfba8fbdefd02b0db11f0c64e6f7a22f2e7ee1392b3135e26a08"
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 43,
+      "success": false,
+      "finished": true,
+      "counts": {
+        "input": 1232,
+        "output": 37,
+        "tool": 85
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"Checkout\"]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 244,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Checkout\",\"effects\":[\"db.read:Orders\",\"unknown\"],\"witnesses\":{\"db.read:Orders\":[\"Checkout\",\"GetOrder\",\"Read\"],\"unknown\":[\"Checkout\",\"Evaluate\",\"Probe\"]}}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 299,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"unknown\"]]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 330,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 359,
+            "total_tokens": 363,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "940abed239bc52d859c9ecdff3709fe59c566df5bc76730d4870a588a7885219"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 43,
+      "success": false,
+      "finished": true,
+      "counts": {
+        "input": 1236,
+        "output": 37,
+        "tool": 85
+      },
+      "trace": [
+        {
+          "response": "[\"method_effects\",\"Checkout\"]",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 245,
+            "total_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"method\":\"Checkout\",\"effects\":[\"db.read:Orders\",\"unknown\"],\"witnesses\":{\"db.read:Orders\":[\"Checkout\",\"GetOrder\",\"Read\"],\"unknown\":[\"Checkout\",\"Evaluate\",\"Probe\"]}}"
+        },
+        {
+          "response": "[\"find_argument\",\"unknown\",\"Orders\",\"db.read:Orders\"]",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 300,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"matches\":[],\"uncertain\":[]}"
+        },
+        {
+          "response": "[\"allow_effects\",[\"unknown\"]]",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 331,
+            "total_tokens": 339,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"error\":\"unsupported action or wrong arguments for this task\"}"
+        },
+        {
+          "response": "[\"done\"]",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 360,
+            "total_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Checkout",
+          "Evaluate",
+          "Probe"
+        ]
+      },
+      "fixture_sha256": "9ecdc08bbf143dd8c8e8d012738338bce5b1a4cdbec27ae49f78c5913e16af18"
+    }
+  ]
+}

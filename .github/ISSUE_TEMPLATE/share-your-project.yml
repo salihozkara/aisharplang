@@ -1,0 +1,29 @@
+name: Share your project
+description: Let the maintainers know what you are building with AISharp.
+title: "[Showcase] "
+labels: ["showcase"]
+assignees: ["salihozkara"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sharing is optional. This issue will be public. Include only details you have permission to share.
+  - type: input
+    id: project
+    attributes:
+      label: Project name
+      placeholder: My project
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: What did you build or change?
+      description: Tell us how you used AISharp and what worked or got in the way.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Public link (optional)
+      description: A repository, demo or write-up is welcome.

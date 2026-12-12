@@ -1,0 +1,77 @@
+{
+  "encoding": "o200k_base",
+  "runs": [
+    {
+      "lane": "AISharp",
+      "methods": 1000,
+      "distribution": "uniform",
+      "source_tokens": 13036,
+      "find_argument_tokens": 88,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "AISharp",
+      "methods": 1000,
+      "distribution": "varied",
+      "source_tokens": 13036,
+      "find_argument_tokens": 1771,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "AISharp",
+      "methods": 10000,
+      "distribution": "uniform",
+      "source_tokens": 139030,
+      "find_argument_tokens": 89,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "AISharp",
+      "methods": 10000,
+      "distribution": "varied",
+      "source_tokens": 139130,
+      "find_argument_tokens": 18072,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "C# + Roslyn",
+      "methods": 1000,
+      "distribution": "uniform",
+      "source_tokens": 16057,
+      "find_argument_tokens": 88,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "C# + Roslyn",
+      "methods": 1000,
+      "distribution": "varied",
+      "source_tokens": 16057,
+      "find_argument_tokens": 1771,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "C# + Roslyn",
+      "methods": 10000,
+      "distribution": "uniform",
+      "source_tokens": 169051,
+      "find_argument_tokens": 89,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    },
+    {
+      "lane": "C# + Roslyn",
+      "methods": 10000,
+      "distribution": "varied",
+      "source_tokens": 169151,
+      "find_argument_tokens": 18072,
+      "slice_argument_tokens": 65,
+      "updated": 2
+    }
+  ]
+}

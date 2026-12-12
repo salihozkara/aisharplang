@@ -1,0 +1,4 @@
+M Pricing
+R Line decimal Quantity decimal UnitPrice
+F Total decimal Line line = (* (.Quantity line) (.UnitPrice line))
+F Discount decimal decimal amount = (if (>= amount 100m) (* amount 0.9m) amount)

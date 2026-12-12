@@ -1,0 +1,7 @@
+M Payments
+X Send bool int id int timeout ! http.send:Payments
+X Notify bool int id int timeout ! http.send:Audit
+F Pay bool int id = (Send id 30)
+F Retry bool int id = (Send id 30)
+F Fast bool int id = (Send id 15)
+F Audit bool int id = (Notify id 30)

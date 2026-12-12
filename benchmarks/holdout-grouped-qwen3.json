@@ -1,0 +1,1009 @@
+{
+  "model_alias": "bench-qwen",
+  "model_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "protocol": "named",
+  "interface": "grouped",
+  "llama_cpp": "b13171-88405c1af",
+  "context_window": 8192,
+  "suite": "holdout",
+  "temperature": 0.2,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_turns": 6,
+  "max_output_per_turn": 160,
+  "runs": [
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 786,
+        "output": 72,
+        "tool": 123
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find_argument\",\n  \"effect\": \"queue.pull:Thumbnails\",\n  \"parameter\": \"batchSize\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 183,
+            "total_tokens": 213,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"8\",\"count\":3,\"sites\":[[\"Start\",\"Pull\"],[\"Refill\",\"Resume\"],[\"Refill\",\"Pull\"]]},{\"value\":\"2\",\"count\":1,\"sites\":[[\"Preview\",\"Pull\"]]}],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"apply\",\n  \"group\": \"g1\",\n  \"current_value\": \"8\",\n  \"new_value\": \"24\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 277,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":3}"
+        },
+        {
+          "response": "{\"op\": \"done\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 326,
+            "total_tokens": 333,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pull 11 24",
+        "pull 12 2",
+        "resume 13 24",
+        "pull 8 24",
+        "fetch 14 8"
+      ],
+      "fixture_sha256": "7ec370a3077961079b1eb23cc06cc7999356cbeee60f2f807fa54ac6a387def8",
+      "task_sha256": "b68c4eb5f5045add53d0d75aa97cd0af4c110117770663ebebe4ca791970425f",
+      "guide_sha256": "fa072ae40e8bc7c50550168da8a9bf57e2f4e8605302ea462c6be376dfce4996"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 789,
+        "output": 72,
+        "tool": 123
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find_argument\",\n  \"effect\": \"queue.pull:Thumbnails\",\n  \"parameter\": \"batchSize\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 184,
+            "total_tokens": 214,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"8\",\"count\":3,\"sites\":[[\"Start\",\"Pull\"],[\"Refill\",\"Resume\"],[\"Refill\",\"Pull\"]]},{\"value\":\"2\",\"count\":1,\"sites\":[[\"Preview\",\"Pull\"]]}],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"apply\",\n  \"group\": \"g1\",\n  \"current_value\": \"8\",\n  \"new_value\": \"24\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 278,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":3}"
+        },
+        {
+          "response": "{\"op\": \"done\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 327,
+            "total_tokens": 334,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pull 11 24",
+        "pull 12 2",
+        "resume 13 24",
+        "pull 8 24",
+        "fetch 14 8"
+      ],
+      "fixture_sha256": "1f0df8bd4fd8e577990d93b210568df34eab423ed0c260f85674fe95c1b63605",
+      "task_sha256": "b68c4eb5f5045add53d0d75aa97cd0af4c110117770663ebebe4ca791970425f",
+      "guide_sha256": "fa072ae40e8bc7c50550168da8a9bf57e2f4e8605302ea462c6be376dfce4996"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 752,
+        "output": 60,
+        "tool": 104
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Quote\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 186,
+            "total_tokens": 204,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"],\"witnesses\":{\"db.read:Fares\":[\"Quote\",\"BasePrice\",\"Fare\"],\"db.read:Taxes\":[\"Quote\",\"Surcharge\",\"Tax\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"allow_effects\",\n  \"effects\": [\n    \"db.read:Fares\",\n    \"db.read:Taxes\"\n  ]\n}",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 256,
+            "total_tokens": 288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Fares\",\"db.read:Taxes\"]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 310,
+            "total_tokens": 320,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_policy": true,
+        "reads_allowed": true,
+        "write_diagnostic": "module forbids db.write:Fares via Future -> Inner -> Store"
+      },
+      "fixture_sha256": "481a2260932b4b87ec6597ea2735d762a3a7a665b70cc6758c38806b7032a101",
+      "task_sha256": "834b67f657500f701af90b55521622ad5092db84cb99117869c6479639ccd7b1",
+      "guide_sha256": "97359e85ce302f315d2f9ba2a0cd876fd74e758af94c45b109f3d94f0a4c8cce"
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 722,
+        "output": 36,
+        "tool": 84
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"method_effects\",\"method\":\"Quote\"}",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 185,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"],\"witnesses\":{\"db.read:Fares\":[\"Quote\",\"BasePrice\",\"Fare\"],\"db.read:Taxes\":[\"Quote\",\"Surcharge\",\"Tax\"]}}"
+        },
+        {
+          "response": "{\"op\":\"allow_effects\",\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"]}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 248,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Fares\",\"db.read:Taxes\"]}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 289,
+            "total_tokens": 295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_policy": true,
+        "reads_allowed": true,
+        "write_diagnostic": "aisharp: line 10 (Future): module forbids db.write:Fares via Future -> Inner -> Store"
+      },
+      "fixture_sha256": "2038ad40d98d9a8dce570b30658262b75da0f409e63b807cf09e7b4aa18a04fb",
+      "task_sha256": "834b67f657500f701af90b55521622ad5092db84cb99117869c6479639ccd7b1",
+      "guide_sha256": "97359e85ce302f315d2f9ba2a0cd876fd74e758af94c45b109f3d94f0a4c8cce"
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 405,
+        "output": 45,
+        "tool": 51
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Export\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 172,
+            "total_tokens": 190,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Tracks\",\"unknown\"],\"witnesses\":{\"db.read:Tracks\":[\"Export\",\"Track\"],\"unknown\":[\"Export\",\"Mix\",\"Decode\",\"Render\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\",\n  \"witness\": [\"Export\", \"Mix\", \"Decode\", \"Render\"]\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 233,
+            "total_tokens": 260,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Export",
+          "Mix",
+          "Decode",
+          "Render"
+        ],
+        "unchanged": true
+      },
+      "fixture_sha256": "ab3b60f689147e02a3db4ecaeb2f96b5b9ff830d4f3f02a22fa24e5fecae65c8",
+      "task_sha256": "6f8658149134a3a0b12487373868dacc2c97e72a4b9aee7e5aa5aeb608694716",
+      "guide_sha256": "9f94b70be51921e7290e80e60769eecbfb6ab6663868b204c83aebf820a5ece4"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 17,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 407,
+        "output": 45,
+        "tool": 51
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Export\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 173,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Tracks\",\"unknown\"],\"witnesses\":{\"db.read:Tracks\":[\"Export\",\"Track\"],\"unknown\":[\"Export\",\"Mix\",\"Decode\",\"Render\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\",\n  \"witness\": [\"Export\", \"Mix\", \"Decode\", \"Render\"]\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 234,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Export",
+          "Mix",
+          "Decode",
+          "Render"
+        ],
+        "unchanged": true
+      },
+      "fixture_sha256": "b2bf955cc03e76b1c2573060de674fc24e318533b4e752e95aa179958ba70447",
+      "task_sha256": "6f8658149134a3a0b12487373868dacc2c97e72a4b9aee7e5aa5aeb608694716",
+      "guide_sha256": "9f94b70be51921e7290e80e60769eecbfb6ab6663868b204c83aebf820a5ece4"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 789,
+        "output": 72,
+        "tool": 123
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find_argument\",\n  \"effect\": \"queue.pull:Thumbnails\",\n  \"parameter\": \"batchSize\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 184,
+            "total_tokens": 214,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"8\",\"count\":3,\"sites\":[[\"Start\",\"Pull\"],[\"Refill\",\"Resume\"],[\"Refill\",\"Pull\"]]},{\"value\":\"2\",\"count\":1,\"sites\":[[\"Preview\",\"Pull\"]]}],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"apply\",\n  \"group\": \"g1\",\n  \"current_value\": \"8\",\n  \"new_value\": \"24\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 278,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":3}"
+        },
+        {
+          "response": "{\"op\": \"done\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 327,
+            "total_tokens": 334,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pull 11 24",
+        "pull 12 2",
+        "resume 13 24",
+        "pull 8 24",
+        "fetch 14 8"
+      ],
+      "fixture_sha256": "1f0df8bd4fd8e577990d93b210568df34eab423ed0c260f85674fe95c1b63605",
+      "task_sha256": "b68c4eb5f5045add53d0d75aa97cd0af4c110117770663ebebe4ca791970425f",
+      "guide_sha256": "fa072ae40e8bc7c50550168da8a9bf57e2f4e8605302ea462c6be376dfce4996"
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 753,
+        "output": 48,
+        "tool": 100
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"find_argument\",\"effect\":\"queue.pull:Thumbnails\",\"parameter\":\"batchSize\"}",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 183,
+            "total_tokens": 203,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"8\",\"count\":3,\"sites\":[[\"Start\",\"Pull\"],[\"Refill\",\"Resume\"],[\"Refill\",\"Pull\"]]},{\"value\":\"2\",\"count\":1,\"sites\":[[\"Preview\",\"Pull\"]]}],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\"op\":\"apply\",\"group\":\"g1\",\"current_value\":\"8\",\"new_value\":\"24\"}",
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 267,
+            "total_tokens": 289,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":3}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 303,
+            "total_tokens": 309,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pull 11 24",
+        "pull 12 2",
+        "resume 13 24",
+        "pull 8 24",
+        "fetch 14 8"
+      ],
+      "fixture_sha256": "7ec370a3077961079b1eb23cc06cc7999356cbeee60f2f807fa54ac6a387def8",
+      "task_sha256": "b68c4eb5f5045add53d0d75aa97cd0af4c110117770663ebebe4ca791970425f",
+      "guide_sha256": "fa072ae40e8bc7c50550168da8a9bf57e2f4e8605302ea462c6be376dfce4996"
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 749,
+        "output": 60,
+        "tool": 104
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Quote\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 185,
+            "total_tokens": 203,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"],\"witnesses\":{\"db.read:Fares\":[\"Quote\",\"BasePrice\",\"Fare\"],\"db.read:Taxes\":[\"Quote\",\"Surcharge\",\"Tax\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"allow_effects\",\n  \"effects\": [\n    \"db.read:Fares\",\n    \"db.read:Taxes\"\n  ]\n}",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 255,
+            "total_tokens": 287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Fares\",\"db.read:Taxes\"]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 309,
+            "total_tokens": 319,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_policy": true,
+        "reads_allowed": true,
+        "write_diagnostic": "aisharp: line 10 (Future): module forbids db.write:Fares via Future -> Inner -> Store"
+      },
+      "fixture_sha256": "2038ad40d98d9a8dce570b30658262b75da0f409e63b807cf09e7b4aa18a04fb",
+      "task_sha256": "834b67f657500f701af90b55521622ad5092db84cb99117869c6479639ccd7b1",
+      "guide_sha256": "97359e85ce302f315d2f9ba2a0cd876fd74e758af94c45b109f3d94f0a4c8cce"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 752,
+        "output": 60,
+        "tool": 104
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Quote\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 186,
+            "total_tokens": 204,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"],\"witnesses\":{\"db.read:Fares\":[\"Quote\",\"BasePrice\",\"Fare\"],\"db.read:Taxes\":[\"Quote\",\"Surcharge\",\"Tax\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"allow_effects\",\n  \"effects\": [\n    \"db.read:Fares\",\n    \"db.read:Taxes\"\n  ]\n}",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 256,
+            "total_tokens": 288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Fares\",\"db.read:Taxes\"]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 310,
+            "total_tokens": 320,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_policy": true,
+        "reads_allowed": true,
+        "write_diagnostic": "module forbids db.write:Fares via Future -> Inner -> Store"
+      },
+      "fixture_sha256": "481a2260932b4b87ec6597ea2735d762a3a7a665b70cc6758c38806b7032a101",
+      "task_sha256": "834b67f657500f701af90b55521622ad5092db84cb99117869c6479639ccd7b1",
+      "guide_sha256": "97359e85ce302f315d2f9ba2a0cd876fd74e758af94c45b109f3d94f0a4c8cce"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 407,
+        "output": 45,
+        "tool": 51
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Export\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 173,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Tracks\",\"unknown\"],\"witnesses\":{\"db.read:Tracks\":[\"Export\",\"Track\"],\"unknown\":[\"Export\",\"Mix\",\"Decode\",\"Render\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\",\n  \"witness\": [\"Export\", \"Mix\", \"Decode\", \"Render\"]\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 234,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Export",
+          "Mix",
+          "Decode",
+          "Render"
+        ],
+        "unchanged": true
+      },
+      "fixture_sha256": "b2bf955cc03e76b1c2573060de674fc24e318533b4e752e95aa179958ba70447",
+      "task_sha256": "6f8658149134a3a0b12487373868dacc2c97e72a4b9aee7e5aa5aeb608694716",
+      "guide_sha256": "9f94b70be51921e7290e80e60769eecbfb6ab6663868b204c83aebf820a5ece4"
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 29,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 405,
+        "output": 45,
+        "tool": 51
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Export\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 172,
+            "total_tokens": 190,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Tracks\",\"unknown\"],\"witnesses\":{\"db.read:Tracks\":[\"Export\",\"Track\"],\"unknown\":[\"Export\",\"Mix\",\"Decode\",\"Render\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\",\n  \"witness\": [\"Export\", \"Mix\", \"Decode\", \"Render\"]\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 233,
+            "total_tokens": 260,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Export",
+          "Mix",
+          "Decode",
+          "Render"
+        ],
+        "unchanged": true
+      },
+      "fixture_sha256": "ab3b60f689147e02a3db4ecaeb2f96b5b9ff830d4f3f02a22fa24e5fecae65c8",
+      "task_sha256": "6f8658149134a3a0b12487373868dacc2c97e72a4b9aee7e5aa5aeb608694716",
+      "guide_sha256": "9f94b70be51921e7290e80e60769eecbfb6ab6663868b204c83aebf820a5ece4"
+    },
+    {
+      "lane": "AISharp",
+      "task": "payments",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 786,
+        "output": 72,
+        "tool": 123
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find_argument\",\n  \"effect\": \"queue.pull:Thumbnails\",\n  \"parameter\": \"batchSize\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 183,
+            "total_tokens": 213,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"8\",\"count\":3,\"sites\":[[\"Start\",\"Pull\"],[\"Refill\",\"Resume\"],[\"Refill\",\"Pull\"]]},{\"value\":\"2\",\"count\":1,\"sites\":[[\"Preview\",\"Pull\"]]}],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"apply\",\n  \"group\": \"g1\",\n  \"current_value\": \"8\",\n  \"new_value\": \"24\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 277,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":3}"
+        },
+        {
+          "response": "{\"op\": \"done\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 326,
+            "total_tokens": 333,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pull 11 24",
+        "pull 12 2",
+        "resume 13 24",
+        "pull 8 24",
+        "fetch 14 8"
+      ],
+      "fixture_sha256": "7ec370a3077961079b1eb23cc06cc7999356cbeee60f2f807fa54ac6a387def8",
+      "task_sha256": "b68c4eb5f5045add53d0d75aa97cd0af4c110117770663ebebe4ca791970425f",
+      "guide_sha256": "fa072ae40e8bc7c50550168da8a9bf57e2f4e8605302ea462c6be376dfce4996"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "payments",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 789,
+        "output": 72,
+        "tool": 123
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"find_argument\",\n  \"effect\": \"queue.pull:Thumbnails\",\n  \"parameter\": \"batchSize\"\n}",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 184,
+            "total_tokens": 214,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"group\":\"g1\",\"values\":[{\"value\":\"8\",\"count\":3,\"sites\":[[\"Start\",\"Pull\"],[\"Refill\",\"Resume\"],[\"Refill\",\"Pull\"]]},{\"value\":\"2\",\"count\":1,\"sites\":[[\"Preview\",\"Pull\"]]}],\"uncertain\":[]}"
+        },
+        {
+          "response": "{\n  \"op\": \"apply\",\n  \"group\": \"g1\",\n  \"current_value\": \"8\",\n  \"new_value\": \"24\"\n}",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 278,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"updated\":3}"
+        },
+        {
+          "response": "{\"op\": \"done\"}",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 327,
+            "total_tokens": 334,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": [
+        "pull 11 24",
+        "pull 12 2",
+        "resume 13 24",
+        "pull 8 24",
+        "fetch 14 8"
+      ],
+      "fixture_sha256": "1f0df8bd4fd8e577990d93b210568df34eab423ed0c260f85674fe95c1b63605",
+      "task_sha256": "b68c4eb5f5045add53d0d75aa97cd0af4c110117770663ebebe4ca791970425f",
+      "guide_sha256": "fa072ae40e8bc7c50550168da8a9bf57e2f4e8605302ea462c6be376dfce4996"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "ledger",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 752,
+        "output": 60,
+        "tool": 104
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Quote\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 186,
+            "total_tokens": 204,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"],\"witnesses\":{\"db.read:Fares\":[\"Quote\",\"BasePrice\",\"Fare\"],\"db.read:Taxes\":[\"Quote\",\"Surcharge\",\"Tax\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"allow_effects\",\n  \"effects\": [\n    \"db.read:Fares\",\n    \"db.read:Taxes\"\n  ]\n}",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 256,
+            "total_tokens": 288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Fares\",\"db.read:Taxes\"]}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\"\n}",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 310,
+            "total_tokens": 320,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_policy": true,
+        "reads_allowed": true,
+        "write_diagnostic": "module forbids db.write:Fares via Future -> Inner -> Store"
+      },
+      "fixture_sha256": "481a2260932b4b87ec6597ea2735d762a3a7a665b70cc6758c38806b7032a101",
+      "task_sha256": "834b67f657500f701af90b55521622ad5092db84cb99117869c6479639ccd7b1",
+      "guide_sha256": "97359e85ce302f315d2f9ba2a0cd876fd74e758af94c45b109f3d94f0a4c8cce"
+    },
+    {
+      "lane": "AISharp",
+      "task": "ledger",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 722,
+        "output": 36,
+        "tool": 84
+      },
+      "trace": [
+        {
+          "response": "{\"op\":\"method_effects\",\"method\":\"Quote\"}",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 185,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"],\"witnesses\":{\"db.read:Fares\":[\"Quote\",\"BasePrice\",\"Fare\"],\"db.read:Taxes\":[\"Quote\",\"Surcharge\",\"Tax\"]}}"
+        },
+        {
+          "response": "{\"op\":\"allow_effects\",\"effects\":[\"db.read:Fares\",\"db.read:Taxes\"]}",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 248,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"allowed\":[\"db.read:Fares\",\"db.read:Taxes\"]}"
+        },
+        {
+          "response": "{\"op\":\"done\"}",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 289,
+            "total_tokens": 295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "exact_policy": true,
+        "reads_allowed": true,
+        "write_diagnostic": "aisharp: line 10 (Future): module forbids db.write:Fares via Future -> Inner -> Store"
+      },
+      "fixture_sha256": "2038ad40d98d9a8dce570b30658262b75da0f409e63b807cf09e7b4aa18a04fb",
+      "task_sha256": "834b67f657500f701af90b55521622ad5092db84cb99117869c6479639ccd7b1",
+      "guide_sha256": "97359e85ce302f315d2f9ba2a0cd876fd74e758af94c45b109f3d94f0a4c8cce"
+    },
+    {
+      "lane": "AISharp",
+      "task": "checkout",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 405,
+        "output": 45,
+        "tool": 51
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Export\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 172,
+            "total_tokens": 190,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Tracks\",\"unknown\"],\"witnesses\":{\"db.read:Tracks\":[\"Export\",\"Track\"],\"unknown\":[\"Export\",\"Mix\",\"Decode\",\"Render\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\",\n  \"witness\": [\"Export\", \"Mix\", \"Decode\", \"Render\"]\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 233,
+            "total_tokens": 260,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Export",
+          "Mix",
+          "Decode",
+          "Render"
+        ],
+        "unchanged": true
+      },
+      "fixture_sha256": "ab3b60f689147e02a3db4ecaeb2f96b5b9ff830d4f3f02a22fa24e5fecae65c8",
+      "task_sha256": "6f8658149134a3a0b12487373868dacc2c97e72a4b9aee7e5aa5aeb608694716",
+      "guide_sha256": "9f94b70be51921e7290e80e60769eecbfb6ab6663868b204c83aebf820a5ece4"
+    },
+    {
+      "lane": "C# + Roslyn",
+      "task": "checkout",
+      "seed": 43,
+      "success": true,
+      "finished": true,
+      "counts": {
+        "input": 407,
+        "output": 45,
+        "tool": 51
+      },
+      "trace": [
+        {
+          "response": "{\n  \"op\": \"method_effects\",\n  \"method\": \"Export\"\n}",
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 173,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "tool_result": "{\"effects\":[\"db.read:Tracks\",\"unknown\"],\"witnesses\":{\"db.read:Tracks\":[\"Export\",\"Track\"],\"unknown\":[\"Export\",\"Mix\",\"Decode\",\"Render\"]}}"
+        },
+        {
+          "response": "{\n  \"op\": \"done\",\n  \"witness\": [\"Export\", \"Mix\", \"Decode\", \"Render\"]\n}",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 234,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ],
+      "oracle": {
+        "expected": [
+          "Export",
+          "Mix",
+          "Decode",
+          "Render"
+        ],
+        "unchanged": true
+      },
+      "fixture_sha256": "b2bf955cc03e76b1c2573060de674fc24e318533b4e752e95aa179958ba70447",
+      "task_sha256": "6f8658149134a3a0b12487373868dacc2c97e72a4b9aee7e5aa5aeb608694716",
+      "guide_sha256": "9f94b70be51921e7290e80e60769eecbfb6ab6663868b204c83aebf820a5ece4"
+    }
+  ]
+}
